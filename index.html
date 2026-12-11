@@ -5,49 +5,294 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>404 - Không tìm thấy trang | errors.page.gd</title>
   <style>
-    :root { --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0; --text: #0f172a; --muted: #64748b; --accent: #dc2626; --btn: #2563eb; }
+    :root {
+      --bg: #f4f6fa;
+      --card: #ffffff;
+      --subtle: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #dc2626;
+      --accent-bg: rgba(220, 38, 38, 0.09);
+      --accent-border: rgba(220, 38, 38, 0.24);
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
-    .box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 36px 28px; max-width: 440px; width: 100%; text-align: center; box-shadow: 0 10px 25px rgba(15,23,42,0.06); }
-    .badge { display: inline-block; background: rgba(220, 38, 38, 0.08); color: var(--accent); border: 1px solid rgba(220, 38, 38, 0.25); font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 99px; margin-bottom: 16px; }
-    h1 { font-size: 64px; font-weight: 800; line-height: 1; margin-bottom: 12px; letter-spacing: -2px; }
-    h2 { font-size: 20px; font-weight: 600; margin-bottom: 10px; }
-    p { color: var(--muted); font-size: 14px; line-height: 1.6; margin-bottom: 24px; }
-    .meta { background: #f1f5f9; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-family: monospace; font-size: 12px; color: var(--muted); margin-bottom: 24px; text-align: left; }
-    .actions { display: flex; gap: 10px; }
-    button, a { flex: 1; padding: 10px 16px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; border: none; }
-    .btn-primary { background: var(--btn); color: #fff; }
-    .btn-secondary { background: #e2e8f0; color: var(--text); }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #ffffff 0%, var(--bg) 65%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px 26px;
+      max-width: 460px;
+      width: 100%;
+      box-shadow: 0 20px 45px -15px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.2px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-bg);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 8px 0 20px;
+    }
+
+    .code {
+      font-size: 68px;
+      font-weight: 850;
+      line-height: 1;
+      letter-spacing: -3px;
+      color: var(--text);
+      margin-bottom: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .desc {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .meta {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .meta-val {
+      color: var(--text);
+      font-weight: 600;
+      text-align: right;
+      word-break: break-all;
+    }
+
+    .jump {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .jump input {
+      flex: 1;
+      min-width: 0;
+      height: 40px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--subtle);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .jump input:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-secondary {
+      background: var(--subtle);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover { background: #eef2f6; }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .chips a {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      padding: 5px 9px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+
+    .chips a:hover,
+    .chips a.active {
+      color: var(--primary);
+      border-color: rgba(37, 99, 235, 0.35);
+      background: rgba(37, 99, 235, 0.06);
+    }
   </style>
 </head>
 <body>
-  <div class="box">
-    <div class="badge" id="errBadge">NOT FOUND</div>
-    <h1 id="errCode">404</h1>
-    <h2 id="errTitle">Không tìm thấy trang</h2>
-    <p id="errDesc">Đường dẫn bạn truy cập không tồn tại hoặc đã bị xóa.</p>
+  <main class="card">
+    <div class="top">
+      <span class="brand">www.errors.page.gd</span>
+      <span class="badge" id="errBadge">
+        <span class="dot"></span>
+        <span id="errBadgeText">NOT FOUND</span>
+      </span>
+    </div>
+
+    <section class="hero">
+      <div class="code" id="errCode">404</div>
+      <h1 class="title" id="errTitle">Không tìm thấy trang</h1>
+      <p class="desc" id="errDesc">Đường dẫn bạn truy cập không tồn tại hoặc đã bị xóa.</p>
+    </section>
+
     <div class="meta">
-      <div>Host: www.errors.page.gd</div>
-      <div id="errPath">Hash: #404</div>
-      <div id="errTime">Time: --:--:--</div>
+      <div class="meta-row">
+        <span>Route</span>
+        <span class="meta-val" id="errHash">#404</span>
+      </div>
+      <div class="meta-row">
+        <span>Timestamp</span>
+        <span class="meta-val" id="errTime">--:--:--</span>
+      </div>
     </div>
+
+    <form class="jump" id="jumpForm">
+      <input id="codeInput" type="number" min="100" max="1200" placeholder="Nhập mã lỗi (vd: 414, 1001)">
+      <button class="btn btn-primary" type="submit">Xem</button>
+    </form>
+
     <div class="actions">
-      <button class="btn-secondary" onclick="history.back()">Quay lại</button>
-      <a class="btn-primary" href="#404">Mặc định #404</a>
+      <button class="btn btn-secondary" type="button" onclick="history.back()">Quay lại</button>
+      <a class="btn btn-secondary" href="#404">Mặc định #404</a>
+      <button class="btn btn-secondary" type="button" id="copyBtn">Copy URL</button>
     </div>
-  </div>
+
+    <nav class="chips" id="quickChips" aria-label="Mã lỗi phổ biến">
+      <a href="#101">#101</a>
+      <a href="#400">#400</a>
+      <a href="#401">#401</a>
+      <a href="#404">#404</a>
+      <a href="#414">#414</a>
+      <a href="#501">#501</a>
+      <a href="#503">#503</a>
+      <a href="#1001">#1001</a>
+    </nav>
+  </main>
 
   <script>
     const custom = {
-      101: ['SWITCHING PROTOCOLS', 'Chuyển đổi giao thức', 'Máy chủ đang chuyển sang giao thức mới theo yêu cầu nâng cấp kết nối.'],
-      400: ['BAD REQUEST', 'Yêu cầu không hợp lệ', 'Dữ liệu hoặc cú pháp gửi lên máy chủ không đúng định dạng.'],
-      401: ['UNAUTHORIZED', 'Chưa xác thực', 'Bạn cần đăng nhập hoặc cung cấp thông tin xác thực hợp lệ.'],
-      404: ['NOT FOUND', 'Không tìm thấy trang', 'Đường dẫn bạn truy cập không tồn tại hoặc đã bị xóa.'],
-      414: ['URI TOO LONG', 'Quá nhiều thương nhớ', 'Lượng quan tâm gửi đi đã vượt quá giới hạn cho phép của hệ thống.'],
-      501: ['NOT IMPLEMENTED', 'Chưa được hỗ trợ', 'Máy chủ hiện chưa hỗ trợ chức năng hoặc phương thức được yêu cầu.'],
-      503: ['SERVICE UNAVAILABLE', 'Hệ thống đang bảo trì', 'Máy chủ hiện đang nâng cấp hoặc tạm thời quá tải.'],
-      1001: ['GOING AWAY', 'Kết nối đã ngắt', 'Phiên kết nối đóng lại do máy chủ ngừng hoạt động hoặc trang đã điều hướng.']
+      101: ['SWITCHING PROTOCOLS', 'Chuyển đổi giao thức', 'Máy chủ đang chuyển sang giao thức mới theo yêu cầu nâng cấp kết nối.', '#2563eb'],
+      400: ['BAD REQUEST', 'Yêu cầu không hợp lệ', 'Dữ liệu hoặc cú pháp gửi lên máy chủ không đúng định dạng.', '#dc2626'],
+      401: ['UNAUTHORIZED', 'Chưa xác thực', 'Bạn cần đăng nhập hoặc cung cấp thông tin xác thực hợp lệ.', '#dc2626'],
+      404: ['NOT FOUND', 'Không tìm thấy trang', 'Đường dẫn bạn truy cập không tồn tại hoặc đã bị xóa.', '#dc2626'],
+      414: ['URI TOO LONG', 'Quá nhiều thương nhớ', 'Lượng quan tâm gửi đi đã vượt quá giới hạn cho phép của hệ thống.', '#e11d48'],
+      501: ['NOT IMPLEMENTED', 'Chưa được hỗ trợ', 'Máy chủ hiện chưa hỗ trợ chức năng hoặc phương thức được yêu cầu.', '#d97706'],
+      503: ['SERVICE UNAVAILABLE', 'Hệ thống đang bảo trì', 'Máy chủ hiện đang nâng cấp hoặc tạm thời quá tải.', '#d97706'],
+      1001: ['GOING AWAY', 'Kết nối đã ngắt', 'Phiên kết nối đóng lại do máy chủ ngừng hoạt động hoặc trang đã điều hướng.', '#7c3aed']
     };
+
+    function applyTheme(color) {
+      const root = document.documentElement.style;
+      root.setProperty('--accent', color);
+      root.setProperty('--accent-bg', color + '17');
+      root.setProperty('--accent-border', color + '40');
+    }
 
     function renderError() {
       const raw = (location.hash || '#404').replace(/^#/, '').trim();
@@ -59,39 +304,69 @@
       let badge = 'STATUS CODE';
       let title = 'Mã trạng thái ' + code;
       let desc = 'Hệ thống ghi nhận mã #' + code + ' cho yêu cầu này.';
+      let color = '#dc2626';
 
       if (custom[code]) {
-        [badge, title, desc] = custom[code];
+        [badge, title, desc, color] = custom[code];
       } else if (n >= 100 && n < 200) {
         badge = 'INFORMATIONAL';
         title = 'Thông tin giao thức (' + code + ')';
         desc = 'Máy chủ đang xử lý hoặc thông báo trạng thái trung gian.';
+        color = '#2563eb';
       } else if (n >= 300 && n < 400) {
         badge = 'REDIRECT';
         title = 'Chuyển hướng tài nguyên (' + code + ')';
         desc = 'Tài nguyên đã được chuyển hướng sang trạng thái ' + code + '.';
+        color = '#0284c7';
       } else if (n >= 400 && n < 500) {
         badge = 'CLIENT ERROR';
         title = 'Lỗi phía yêu cầu (' + code + ')';
         desc = 'Yêu cầu gửi lên gặp sự cố hoặc không hợp lệ (mã ' + code + ').';
+        color = '#dc2626';
       } else if (n >= 500 && n < 600) {
         badge = 'SERVER ERROR';
         title = 'Lỗi máy chủ (' + code + ')';
         desc = 'Máy chủ gặp sự cố khi xử lý yêu cầu (mã ' + code + ').';
+        color = '#d97706';
       } else if (n >= 1000) {
         badge = 'SOCKET / SYSTEM CODE';
         title = 'Mã hệ thống / kết nối (' + code + ')';
         desc = 'Sự kiện hoặc mã trạng thái mở rộng #' + code + ' được ghi nhận.';
+        color = '#7c3aed';
       }
 
+      applyTheme(color);
       document.title = code + ' - ' + title + ' | errors.page.gd';
-      document.getElementById('errBadge').textContent = badge;
+      document.getElementById('errBadgeText').textContent = badge;
       document.getElementById('errCode').textContent = code;
       document.getElementById('errTitle').textContent = title;
       document.getElementById('errDesc').textContent = desc;
-      document.getElementById('errPath').textContent = 'Hash: #' + code;
-      document.getElementById('errTime').textContent = 'Time: ' + new Date().toLocaleString('vi-VN');
+      document.getElementById('errHash').textContent = '#' + code;
+      document.getElementById('errTime').textContent = new Date().toLocaleString('vi-VN');
+
+      document.querySelectorAll('#quickChips a').forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + code);
+      });
     }
+
+    document.getElementById('jumpForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const val = Number(document.getElementById('codeInput').value.trim());
+      if (Number.isInteger(val) && val >= 100 && val <= 1200 && !(val >= 200 && val < 300)) {
+        location.hash = '#' + val;
+      } else {
+        location.hash = '#404';
+      }
+    });
+
+    document.getElementById('copyBtn').addEventListener('click', async function () {
+      const url = location.origin + location.pathname + location.hash;
+      try {
+        await navigator.clipboard.writeText(url);
+        this.textContent = 'Đã chép';
+        setTimeout(() => { this.textContent = 'Copy URL'; }, 1200);
+      } catch (_) {}
+    });
 
     window.addEventListener('hashchange', renderError);
     renderError();
