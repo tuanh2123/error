@@ -40,7 +40,6 @@
   <script>
     const custom = {
       101: ['SWITCHING PROTOCOLS', 'Chuyển đổi giao thức', 'Máy chủ đang chuyển sang giao thức mới theo yêu cầu nâng cấp kết nối.'],
-      202: ['ACCEPTED', 'Đã tiếp nhận yêu cầu', 'Yêu cầu đã được tiếp nhận và đưa vào hàng đợi xử lý nền.'],
       400: ['BAD REQUEST', 'Yêu cầu không hợp lệ', 'Dữ liệu hoặc cú pháp gửi lên máy chủ không đúng định dạng.'],
       401: ['UNAUTHORIZED', 'Chưa xác thực', 'Bạn cần đăng nhập hoặc cung cấp thông tin xác thực hợp lệ.'],
       404: ['NOT FOUND', 'Không tìm thấy trang', 'Đường dẫn bạn truy cập không tồn tại hoặc đã bị xóa.'],
@@ -53,35 +52,33 @@
     function renderError() {
       const raw = (location.hash || '#404').replace(/^#/, '').trim();
       const num = Number(raw);
-      const code = (Number.isInteger(num) && num >= 100 && num <= 1200) ? String(num) : '404';
+      const valid = Number.isInteger(num) && num >= 100 && num <= 1200 && !(num >= 200 && num < 300);
+      const code = valid ? String(num) : '404';
+      const n = Number(code);
 
       let badge = 'STATUS CODE';
       let title = 'Mã trạng thái ' + code;
-      let desc = 'Hệ thống ghi nhận mã trạng thái #' + code + ' cho yêu cầu này.';
+      let desc = 'Hệ thống ghi nhận mã #' + code + ' cho yêu cầu này.';
 
       if (custom[code]) {
         [badge, title, desc] = custom[code];
-      } else if (num >= 100 && num < 200) {
+      } else if (n >= 100 && n < 200) {
         badge = 'INFORMATIONAL';
         title = 'Thông tin giao thức (' + code + ')';
         desc = 'Máy chủ đang xử lý hoặc thông báo trạng thái trung gian.';
-      } else if (num >= 200 && num < 300) {
-        badge = 'SUCCESS';
-        title = 'Yêu cầu được chấp nhận (' + code + ')';
-        desc = 'Yêu cầu đã được hệ thống tiếp nhận hoặc hoàn tất.';
-      } else if (num >= 300 && num < 400) {
+      } else if (n >= 300 && n < 400) {
         badge = 'REDIRECT';
         title = 'Chuyển hướng tài nguyên (' + code + ')';
         desc = 'Tài nguyên đã được chuyển hướng sang trạng thái ' + code + '.';
-      } else if (num >= 400 && num < 500) {
+      } else if (n >= 400 && n < 500) {
         badge = 'CLIENT ERROR';
         title = 'Lỗi phía yêu cầu (' + code + ')';
         desc = 'Yêu cầu gửi lên gặp sự cố hoặc không hợp lệ (mã ' + code + ').';
-      } else if (num >= 500 && num < 600) {
+      } else if (n >= 500 && n < 600) {
         badge = 'SERVER ERROR';
         title = 'Lỗi máy chủ (' + code + ')';
         desc = 'Máy chủ gặp sự cố khi xử lý yêu cầu (mã ' + code + ').';
-      } else if (num >= 1000) {
+      } else if (n >= 1000) {
         badge = 'SOCKET / SYSTEM CODE';
         title = 'Mã hệ thống / kết nối (' + code + ')';
         desc = 'Sự kiện hoặc mã trạng thái mở rộng #' + code + ' được ghi nhận.';
