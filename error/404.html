@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 - Không tìm thấy trang | error.page.gd</title>
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0; --text: #0f172a; --muted: #64748b; --accent: #dc2626; --btn: #2563eb; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 36px 28px; max-width: 440px; width: 100%; text-align: center; box-shadow: 0 10px 25px rgba(15,23,42,0.06); }
+    .badge { display: inline-block; background: rgba(220, 38, 38, 0.08); color: var(--accent); border: 1px solid rgba(220, 38, 38, 0.25); font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 99px; margin-bottom: 16px; }
+    h1 { font-size: 64px; font-weight: 800; line-height: 1; margin-bottom: 12px; letter-spacing: -2px; }
+    h2 { font-size: 20px; font-weight: 600; margin-bottom: 10px; }
+    p { color: var(--muted); font-size: 14px; line-height: 1.6; margin-bottom: 24px; }
+    .meta { background: #f1f5f9; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-family: monospace; font-size: 12px; color: var(--muted); margin-bottom: 24px; text-align: left; }
+    .actions { display: flex; gap: 10px; }
+    button, a { flex: 1; padding: 10px 16px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; border: none; }
+    .btn-primary { background: var(--btn); color: #fff; }
+    .btn-secondary { background: #e2e8f0; color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="badge">NOT FOUND</div>
+    <h1>404</h1>
+    <h2>Không tìm thấy trang</h2>
+    <p>Đường dẫn bạn truy cập không tồn tại, đã bị xóa hoặc chuyển sang địa chỉ khác.</p>
+    <div class="meta">
+      <div>Host: www.error.page.gd</div>
+      <div id="errPath">Path: /</div>
+      <div id="errTime">Time: --:--:--</div>
+    </div>
+    <div class="actions">
+      <button class="btn-secondary" onclick="history.back()">Quay lại</button>
+      <a class="btn-primary" href="/">Về trang chủ</a>
+    </div>
+  </div>
+  <script>
+    document.getElementById('errPath').textContent = 'Path: ' + location.pathname;
+    document.getElementById('errTime').textContent = 'Time: ' + new Date().toLocaleString('vi-VN');
+  </script>
+</body>
+</html>
