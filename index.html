@@ -3,28 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Error Pages - www.error.page.gd</title>
+  <title>Error Pages - www.errors.page.gd</title>
   <style>
     :root { --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0; --text: #0f172a; --muted: #64748b; --btn: #2563eb; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
-    .box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 32px 24px; max-width: 420px; width: 100%; box-shadow: 0 10px 25px rgba(15,23,42,0.06); }
-    h1 { font-size: 22px; margin-bottom: 8px; }
-    p { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
-    .list { display: flex; flex-direction: column; gap: 10px; }
-    .list a { display: flex; justify-content: space-between; padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--text); font-weight: 600; font-size: 14px; }
+    .box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 32px 24px; max-width: 440px; width: 100%; box-shadow: 0 10px 25px rgba(15,23,42,0.06); }
+    h1 { font-size: 22px; margin-bottom: 6px; }
+    p { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+    .list { display: flex; flex-direction: column; gap: 8px; }
+    .list a { display: flex; justify-content: space-between; padding: 10px 14px; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--text); font-weight: 600; font-size: 14px; }
     .list a:hover { border-color: var(--btn); color: var(--btn); }
     .list span { color: var(--muted); font-weight: 400; }
   </style>
 </head>
 <body>
   <div class="box">
-    <h1>www.error.page.gd</h1>
-    <p>Danh sách trang trạng thái &amp; báo lỗi hệ thống.</p>
+    <h1>www.errors.page.gd</h1>
+    <p>Danh sách mã trạng thái &amp; báo lỗi trong <code>/error/</code>.</p>
     <div class="list">
       <a href="/error/404">404 <span>Không tìm thấy trang</span></a>
       <a href="/error/503">503 <span>Hệ thống đang bảo trì</span></a>
       <a href="/error/414">414 <span>Quá nhiều thương nhớ</span></a>
+      <a href="/error/400">400 <span>Yêu cầu không hợp lệ</span></a>
+      <a href="/error/401">401 <span>Chưa xác thực</span></a>
+      <a href="/error/501">501 <span>Chưa được hỗ trợ</span></a>
+      <a href="/error/101">101 <span>Chuyển đổi giao thức</span></a>
+      <a href="/error/202">202 <span>Đã tiếp nhận yêu cầu</span></a>
+      <a href="/error/1001">1001 <span>Kết nối đã ngắt</span></a>
     </div>
   </div>
 </body>
