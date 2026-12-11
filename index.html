@@ -3,42 +3,101 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Error Pages - www.errors.page.gd</title>
+  <title>404 - Không tìm thấy trang | errors.page.gd</title>
   <style>
-    :root { --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0; --text: #0f172a; --muted: #64748b; --btn: #2563eb; }
+    :root { --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0; --text: #0f172a; --muted: #64748b; --accent: #dc2626; --btn: #2563eb; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
-    .box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 32px 24px; max-width: 440px; width: 100%; box-shadow: 0 10px 25px rgba(15,23,42,0.06); }
-    h1 { font-size: 22px; margin-bottom: 6px; }
-    p { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
-    form { display: flex; gap: 8px; margin-bottom: 16px; }
-    input { flex: 1; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; }
-    button { padding: 10px 16px; border: none; border-radius: 8px; background: var(--btn); color: #fff; font-weight: 600; cursor: pointer; }
-    .quick { display: flex; flex-wrap: wrap; gap: 8px; }
-    .quick a { padding: 6px 10px; border: 1px solid var(--border); border-radius: 6px; text-decoration: none; color: var(--text); font-size: 13px; font-weight: 600; }
-    .quick a:hover { border-color: var(--btn); color: var(--btn); }
+    .box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 36px 28px; max-width: 440px; width: 100%; text-align: center; box-shadow: 0 10px 25px rgba(15,23,42,0.06); }
+    .badge { display: inline-block; background: rgba(220, 38, 38, 0.08); color: var(--accent); border: 1px solid rgba(220, 38, 38, 0.25); font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 99px; margin-bottom: 16px; }
+    h1 { font-size: 64px; font-weight: 800; line-height: 1; margin-bottom: 12px; letter-spacing: -2px; }
+    h2 { font-size: 20px; font-weight: 600; margin-bottom: 10px; }
+    p { color: var(--muted); font-size: 14px; line-height: 1.6; margin-bottom: 24px; }
+    .meta { background: #f1f5f9; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-family: monospace; font-size: 12px; color: var(--muted); margin-bottom: 24px; text-align: left; }
+    .actions { display: flex; gap: 10px; }
+    button, a { flex: 1; padding: 10px 16px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; border: none; }
+    .btn-primary { background: var(--btn); color: #fff; }
+    .btn-secondary { background: #e2e8f0; color: var(--text); }
   </style>
 </head>
 <body>
   <div class="box">
-    <h1>www.errors.page.gd</h1>
-    <p>Hỗ trợ hơn 1.000 mã trạng thái (100 - 1200+) qua <code>/error/&lt;mã&gt;</code>.</p>
-    <form onsubmit="event.preventDefault(); location.href='/error/' + encodeURIComponent(document.getElementById('codeInput').value.trim() || '404');">
-      <input id="codeInput" type="number" min="100" max="1200" placeholder="Nhập mã (vd: 1050)">
-      <button type="submit">Mở</button>
-    </form>
-    <div class="quick">
-      <a href="/error/101">101</a>
-      <a href="/error/202">202</a>
-      <a href="/error/400">400</a>
-      <a href="/error/401">401</a>
-      <a href="/error/404">404</a>
-      <a href="/error/414">414</a>
-      <a href="/error/501">501</a>
-      <a href="/error/503">503</a>
-      <a href="/error/1001">1001</a>
-      <a href="/error/1100">1100</a>
+    <div class="badge" id="errBadge">NOT FOUND</div>
+    <h1 id="errCode">404</h1>
+    <h2 id="errTitle">Không tìm thấy trang</h2>
+    <p id="errDesc">Đường dẫn bạn truy cập không tồn tại hoặc đã bị xóa.</p>
+    <div class="meta">
+      <div>Host: www.errors.page.gd</div>
+      <div id="errPath">Hash: #404</div>
+      <div id="errTime">Time: --:--:--</div>
+    </div>
+    <div class="actions">
+      <button class="btn-secondary" onclick="history.back()">Quay lại</button>
+      <a class="btn-primary" href="#404">Mặc định #404</a>
     </div>
   </div>
+
+  <script>
+    const custom = {
+      101: ['SWITCHING PROTOCOLS', 'Chuyển đổi giao thức', 'Máy chủ đang chuyển sang giao thức mới theo yêu cầu nâng cấp kết nối.'],
+      202: ['ACCEPTED', 'Đã tiếp nhận yêu cầu', 'Yêu cầu đã được tiếp nhận và đưa vào hàng đợi xử lý nền.'],
+      400: ['BAD REQUEST', 'Yêu cầu không hợp lệ', 'Dữ liệu hoặc cú pháp gửi lên máy chủ không đúng định dạng.'],
+      401: ['UNAUTHORIZED', 'Chưa xác thực', 'Bạn cần đăng nhập hoặc cung cấp thông tin xác thực hợp lệ.'],
+      404: ['NOT FOUND', 'Không tìm thấy trang', 'Đường dẫn bạn truy cập không tồn tại hoặc đã bị xóa.'],
+      414: ['URI TOO LONG', 'Quá nhiều thương nhớ', 'Lượng quan tâm gửi đi đã vượt quá giới hạn cho phép của hệ thống.'],
+      501: ['NOT IMPLEMENTED', 'Chưa được hỗ trợ', 'Máy chủ hiện chưa hỗ trợ chức năng hoặc phương thức được yêu cầu.'],
+      503: ['SERVICE UNAVAILABLE', 'Hệ thống đang bảo trì', 'Máy chủ hiện đang nâng cấp hoặc tạm thời quá tải.'],
+      1001: ['GOING AWAY', 'Kết nối đã ngắt', 'Phiên kết nối đóng lại do máy chủ ngừng hoạt động hoặc trang đã điều hướng.']
+    };
+
+    function renderError() {
+      const raw = (location.hash || '#404').replace(/^#/, '').trim();
+      const num = Number(raw);
+      const code = (Number.isInteger(num) && num >= 100 && num <= 1200) ? String(num) : '404';
+
+      let badge = 'STATUS CODE';
+      let title = 'Mã trạng thái ' + code;
+      let desc = 'Hệ thống ghi nhận mã trạng thái #' + code + ' cho yêu cầu này.';
+
+      if (custom[code]) {
+        [badge, title, desc] = custom[code];
+      } else if (num >= 100 && num < 200) {
+        badge = 'INFORMATIONAL';
+        title = 'Thông tin giao thức (' + code + ')';
+        desc = 'Máy chủ đang xử lý hoặc thông báo trạng thái trung gian.';
+      } else if (num >= 200 && num < 300) {
+        badge = 'SUCCESS';
+        title = 'Yêu cầu được chấp nhận (' + code + ')';
+        desc = 'Yêu cầu đã được hệ thống tiếp nhận hoặc hoàn tất.';
+      } else if (num >= 300 && num < 400) {
+        badge = 'REDIRECT';
+        title = 'Chuyển hướng tài nguyên (' + code + ')';
+        desc = 'Tài nguyên đã được chuyển hướng sang trạng thái ' + code + '.';
+      } else if (num >= 400 && num < 500) {
+        badge = 'CLIENT ERROR';
+        title = 'Lỗi phía yêu cầu (' + code + ')';
+        desc = 'Yêu cầu gửi lên gặp sự cố hoặc không hợp lệ (mã ' + code + ').';
+      } else if (num >= 500 && num < 600) {
+        badge = 'SERVER ERROR';
+        title = 'Lỗi máy chủ (' + code + ')';
+        desc = 'Máy chủ gặp sự cố khi xử lý yêu cầu (mã ' + code + ').';
+      } else if (num >= 1000) {
+        badge = 'SOCKET / SYSTEM CODE';
+        title = 'Mã hệ thống / kết nối (' + code + ')';
+        desc = 'Sự kiện hoặc mã trạng thái mở rộng #' + code + ' được ghi nhận.';
+      }
+
+      document.title = code + ' - ' + title + ' | errors.page.gd';
+      document.getElementById('errBadge').textContent = badge;
+      document.getElementById('errCode').textContent = code;
+      document.getElementById('errTitle').textContent = title;
+      document.getElementById('errDesc').textContent = desc;
+      document.getElementById('errPath').textContent = 'Hash: #' + code;
+      document.getElementById('errTime').textContent = 'Time: ' + new Date().toLocaleString('vi-VN');
+    }
+
+    window.addEventListener('hashchange', renderError);
+    renderError();
+  </script>
 </body>
 </html>
