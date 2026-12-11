@@ -1,8 +1,14 @@
 RewriteEngine On
 
+# Chuyển mọi đường dẫn /error/<mã> (ví dụ /error/1001) sang page.html?code=<mã>
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^error/([0-9]+)/?$ /error/page.html?code=$1 [L,QSA]
+
+# Ẩn đuôi .html cho các trang khác
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME}.html -f
 RewriteRule ^(.*)$ $1.html [L]
 
-ErrorDocument 404 /error/404.html
-ErrorDocument 503 /error/503.html
+ErrorDocument 404 /error/page.html?code=404
+ErrorDocument 503 /error/page.html?code=503
