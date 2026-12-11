@@ -11,26 +11,33 @@
     .box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 32px 24px; max-width: 440px; width: 100%; box-shadow: 0 10px 25px rgba(15,23,42,0.06); }
     h1 { font-size: 22px; margin-bottom: 6px; }
     p { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
-    .list { display: flex; flex-direction: column; gap: 8px; }
-    .list a { display: flex; justify-content: space-between; padding: 10px 14px; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--text); font-weight: 600; font-size: 14px; }
-    .list a:hover { border-color: var(--btn); color: var(--btn); }
-    .list span { color: var(--muted); font-weight: 400; }
+    form { display: flex; gap: 8px; margin-bottom: 16px; }
+    input { flex: 1; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; }
+    button { padding: 10px 16px; border: none; border-radius: 8px; background: var(--btn); color: #fff; font-weight: 600; cursor: pointer; }
+    .quick { display: flex; flex-wrap: wrap; gap: 8px; }
+    .quick a { padding: 6px 10px; border: 1px solid var(--border); border-radius: 6px; text-decoration: none; color: var(--text); font-size: 13px; font-weight: 600; }
+    .quick a:hover { border-color: var(--btn); color: var(--btn); }
   </style>
 </head>
 <body>
   <div class="box">
     <h1>www.errors.page.gd</h1>
-    <p>Danh sách mã trạng thái &amp; báo lỗi trong <code>/error/</code>.</p>
-    <div class="list">
-      <a href="/error/404">404 <span>Không tìm thấy trang</span></a>
-      <a href="/error/503">503 <span>Hệ thống đang bảo trì</span></a>
-      <a href="/error/414">414 <span>Quá nhiều thương nhớ</span></a>
-      <a href="/error/400">400 <span>Yêu cầu không hợp lệ</span></a>
-      <a href="/error/401">401 <span>Chưa xác thực</span></a>
-      <a href="/error/501">501 <span>Chưa được hỗ trợ</span></a>
-      <a href="/error/101">101 <span>Chuyển đổi giao thức</span></a>
-      <a href="/error/202">202 <span>Đã tiếp nhận yêu cầu</span></a>
-      <a href="/error/1001">1001 <span>Kết nối đã ngắt</span></a>
+    <p>Hỗ trợ hơn 1.000 mã trạng thái (100 - 1200+) qua <code>/error/&lt;mã&gt;</code>.</p>
+    <form onsubmit="event.preventDefault(); location.href='/error/' + encodeURIComponent(document.getElementById('codeInput').value.trim() || '404');">
+      <input id="codeInput" type="number" min="100" max="1200" placeholder="Nhập mã (vd: 1050)">
+      <button type="submit">Mở</button>
+    </form>
+    <div class="quick">
+      <a href="/error/101">101</a>
+      <a href="/error/202">202</a>
+      <a href="/error/400">400</a>
+      <a href="/error/401">401</a>
+      <a href="/error/404">404</a>
+      <a href="/error/414">414</a>
+      <a href="/error/501">501</a>
+      <a href="/error/503">503</a>
+      <a href="/error/1001">1001</a>
+      <a href="/error/1100">1100</a>
     </div>
   </div>
 </body>
